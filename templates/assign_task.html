@@ -1,0 +1,395 @@
+<!--  <!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Task</title>
+</head>
+<body>
+
+<h2>Assign Task</h2>
+
+<form method="POST">
+    <input type="text" name="title" placeholder="Task Title" required><br><br>
+
+    <textarea name="description" placeholder="Task Description"></textarea><br><br>
+
+     🔥 EMPLOYEE DROPDOWN 
+    <select name="assigned_to" required>
+        <option value="">Select Employee</option>
+        
+        {% for emp in employees %}
+            <option value="{{ emp[0] }}">{{ emp[0] }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <select name="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select><br><br>
+
+    <button type="submit">Assign Task</button>
+</form>
+
+<br>
+<a href="/admin">Back</a>
+
+</body>
+</html> -->
+ 
+
+<!-- <body class="bg-light">
+
+<div class="main" style="margin-left:250px; padding:20px;">
+
+<h3>Assign Task</h3>
+
+<form method="POST" class="card p-4 shadow">
+
+<input class="form-control mb-3" name="title" placeholder="Task Title">
+
+<textarea class="form-control mb-3" name="description"></textarea>
+
+<select class="form-control mb-3" name="assigned_to">
+{% for emp in employees %}
+<option>{{ emp[0] }}</option>
+{% endfor %}
+</select>
+
+<select class="form-control mb-3" name="priority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+<button class="btn btn-primary">Assign</button>
+
+</form>
+
+</div>
+</body> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Task</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1f2a63, #4e73df);
+            height: 100vh;
+        }
+
+        /* TOP HEADER */
+        .header {
+            text-align: center;
+            color: white;
+            padding: 75px;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .main {
+            display: flex;
+            height: calc(100vh - 60px);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(18px);
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            height: 620px;
+        }
+
+        .left, .center, .right {
+            flex: 1;
+        }
+
+        /* ASSIGN CARD */
+        .form-control {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .form-control::placeholder {
+            color: #ddd;
+        }
+
+        select.form-control {
+            color: rgb(236, 236, 236);
+        }
+
+        select option {
+            color: black;
+        }
+
+        /* 🔥 GENZ BUTTON */
+        .btn-genz {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-genz:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00c6ff;
+        }
+
+        .btn-genz:active {
+            transform: scale(0.95);
+        }
+
+        .back-link {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        /* TIME */
+        .time-box {
+            background: linear-gradient(135deg, #7b2ff7, #4facfe);
+            border-radius: 15px;
+            text-align: center;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* CALENDAR */
+        .calendar {
+            background: linear-gradient(135deg, #f7f7f8, #4facfe);
+            border-radius: 15px;
+            padding: 15px;
+            color: black;
+        }
+
+        .calendar h6 {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .weekdays, .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            gap: 6px;
+        }
+
+        .day {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            cursor: pointer;
+        }
+
+        .today {
+            background: rgb(82, 34, 82);
+            color: white;
+        }
+
+        .selected {
+            background: #00c6ff;
+            color: white;
+        }
+
+        /* REPORTS */
+        .kpi {
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .total { background: linear-gradient(45deg,#4facfe,#00f2fe);}
+        .progress { background: linear-gradient(45deg,#7b2ff7,#f107a3);}
+        .pending { background: linear-gradient(45deg,#f7971e,#ffd200);}
+        .completed { background: linear-gradient(45deg,#00c9ff,#92fe9d);}
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .fill {
+            height: 100%;
+            background: gold;
+        }
+
+        /* SUCCESS POPUP */
+        .toast-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #00c851;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: none;
+            z-index: 999;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 HEADER -->
+<div class="header">
+    🚀 Welcome back — let’s assign tasks and drive productivity smarter!
+</div>
+
+<!-- POPUP -->
+<div id="toast" class="toast-box">
+    ✅ Task Assigned Successfully!
+</div>
+
+<div class="main">
+
+    <!-- LEFT -->
+    <div class="left glass">
+
+        <h3 class="text-center mb-3">✨ Assign Task</h3>
+
+        <form method="POST" onsubmit="showToast()">
+
+            <input type="text" name="title" class="form-control" placeholder="Task Title">
+
+            <textarea name="description" class="form-control" placeholder="Task Description"></textarea>
+
+            <select name="assigned_to" class="form-control">
+                <option>Select Employee</option>
+                {% for emp in employees %}
+                <option value="{{ emp[0] }}">{{ emp[0] }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="priority" class="form-control">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button class="btn btn-genz w-100 mb-2">Assign Task 🚀</button>
+
+            <div class="text-center">
+                <a href="/admin" class="back-link">⬅ Back to Dashboard</a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- CENTER -->
+    <div class="center glass">
+
+        <div class="time-box">
+            <h6>⏰ Current Time</h6>
+            <h4 id="clock"></h4>
+        </div>
+
+        <div class="calendar">
+            <h6 id="monthYear"></h6>
+
+            <div class="weekdays">
+                <div>Sun</div><div>Mon</div><div>Tue</div>
+                <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+
+            <div class="days" id="calendarDays"></div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right glass">
+
+        <h5 class="text-center mb-3">📊 Reports</h5>
+
+        <div class="kpi total">Total<br>{{ total }}</div>
+        <div class="kpi progress">In Progress<br>{{ in_progress }}</div>
+        <div class="kpi pending">Pending<br>{{ pending }}</div>
+        <div class="kpi completed">Completed<br>{{ completed }}</div>
+
+        <p>Completion</p>
+        <div class="progress-bar">
+            <div class="fill" style="width: {{ (completed/total*100) if total else 0 }}%"></div>
+        </div>
+
+        <p>Pending</p>
+        <div class="progress-bar">
+            <div class="fill" style="width: {{ (pending/total*100) if total else 0 }}%"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    // CLOCK
+    setInterval(()=>{
+        document.getElementById("clock").innerText = new Date().toLocaleTimeString();
+    },1000);
+
+    // CALENDAR
+    const today = new Date();
+    const month = today.getMonth();
+    const year = today.getFullYear();
+
+    const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    document.getElementById("monthYear").innerText = months[month]+" "+year;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month+1, 0).getDate();
+
+    const container = document.getElementById("calendarDays");
+
+    for(let i=0;i<firstDay;i++){
+        container.innerHTML += "<div></div>";
+    }
+
+    for(let d=1; d<=totalDays; d++){
+        const el = document.createElement("div");
+        el.className="day";
+        el.innerText=d;
+
+        if(d===today.getDate()) el.classList.add("today");
+
+        el.onclick=()=>{
+            document.querySelectorAll(".day").forEach(x=>x.classList.remove("selected"));
+            el.classList.add("selected");
+        }
+
+        container.appendChild(el);
+    }
+
+    // 🔥 POPUP
+    function showToast(){
+        let toast = document.getElementById("toast");
+        toast.style.display = "block";
+
+        setTimeout(()=>{
+            toast.style.display = "none";
+        },2000);
+    }
+</script>
+
+</body>
+</html>

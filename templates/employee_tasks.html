@@ -1,0 +1,39 @@
+<h2>My Tasks</h2>
+
+<table border="1">
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Update</th>
+    <th>Upload</th>
+    <th>Proof</th>
+</tr>
+
+{% for task in tasks %}
+<tr>
+    <td>{{ task[1] }}</td>
+    <td>{{ task[4] }}</td>
+
+    <td>
+        <form action="/update_task/{{ task[0] }}" method="POST">
+            <select name="status">
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Completed</option>
+            </select>
+            <button type="submit">Update</button>
+        </form>
+    </td>
+
+    <td><a href="/upload/{{ task[0] }}">Upload</a></td>
+
+    <td>
+        {% if task[6] %}
+            <img src="{{ url_for('static', filename='uploads/' + task[6]) }}" width="80">
+        {% else %}
+            No Image
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>

@@ -1,0 +1,65 @@
+<!-- <h2>Upload Proof</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required><br><br>
+    <button type="submit">Upload</button>
+</form>
+
+<a href="/employee_tasks">Back</a>a -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Uploads</title>
+
+<style>
+body {
+    font-family:Poppins;
+    background:#f4f6fb;
+    padding:30px;
+}
+
+.container {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card {
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    width:220px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    text-align:center;
+}
+
+img {
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📂 Uploaded Proofs</h2>
+
+<div class="container">
+
+{% for file in files %}
+<div class="card">
+
+<h6>{{ file[1] }}</h6>
+
+<img src="{{ url_for('static', filename='uploads/' + file[2]) }}">
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
